@@ -14,15 +14,22 @@ Data is extracted from PDF price lists published by Kerala State Beverages (M&M)
 
 ## Project Structure
 
-| File | Description |
-|------|-------------|
-| `extract_pdf_data.py` | Extracts tabular data from Bevco PDF price lists into Excel/CSV |
-| `verify_dataset.py` | Validates the extracted dataset (nulls, types, duplicates, logic checks) |
-| `check_missing_context.py` | Inspects rows with missing descriptions |
-| `analyze_pdf.py` | Helper to inspect PDF structure |
-| `PriceList/` | Directory for source PDF files |
-| `PriceList_Dataset.csv` | Extracted dataset (CSV format) |
-| `PriceList_Dataset.xlsx` | Extracted dataset (Excel format) |
+```
+Bevco/
+├── data/
+│   ├── PriceList/              # Source PDF price lists
+│   ├── PriceList_Dataset.csv   # Extracted dataset (CSV)
+│   └── PriceList_Dataset.xlsx  # Extracted dataset (Excel)
+├── notebooks/
+│   └── EDA_Bevco_PriceList.ipynb   # Comprehensive EDA analysis
+├── scripts/
+│   ├── extract_pdf_data.py     # Extracts tabular data from PDFs
+│   ├── verify_dataset.py       # Validates dataset quality
+│   ├── check_missing_context.py # Inspects missing descriptions
+│   └── analyze_pdf.py          # Helper to inspect PDF structure
+├── requirements.txt
+└── README.md
+```
 
 ## Installation
 
@@ -32,16 +39,21 @@ pip install -r requirements.txt
 
 ## Usage
 
-1. **Download price list PDFs** from [bevco.in/price-list-2/](https://bevco.in/price-list-2/) and place them in the `PriceList/` folder.
+1. **Download price list PDFs** from [bevco.in/price-list-2/](https://bevco.in/price-list-2/) and place them in `data/PriceList/`.
 
 2. **Extract data:**
    ```bash
-   python extract_pdf_data.py
+   python scripts/extract_pdf_data.py
    ```
 
 3. **Verify dataset:**
    ```bash
-   python verify_dataset.py
+   python scripts/verify_dataset.py
+   ```
+
+4. **Run EDA (Jupyter):**
+   ```bash
+   jupyter notebook notebooks/EDA_Bevco_PriceList.ipynb
    ```
 
 ## License

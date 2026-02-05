@@ -95,7 +95,9 @@ def process_pdf(pdf_path):
 
 
 def main():
-    pdf_dir = "PriceList"
+    # Paths relative to project root when running: python scripts/extract_pdf_data.py
+    base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    pdf_dir = os.path.join(base_dir, "data", "PriceList")
     all_data = []
     
     # Process both known files (or all PDFs in dir)
@@ -116,9 +118,13 @@ def main():
     df['Description'] = df['Description'].replace(r'^\s*$', None, regex=True)
     df['Description'] = df['Description'].ffill()
     
-    output_file = "PriceList_Dataset.xlsx"
-    df.to_excel(output_file, index=False)
-    print(f"Dataset generated: {output_file}")
+    output_dir = os.path.join(base_dir, "data")
+    output_xlsx = os.path.join(output_dir, "PriceList_Dataset.xlsx")
+    output_csv = os.path.join(output_dir, "PriceList_Dataset.csv")
+    df.to_excel(output_xlsx, index=False)
+    df.to_csv(output_csv, index=False)
+    print(f"Dataset generated: {output_xlsx}")
+    print(f"Dataset generated: {output_csv}")
     print(f"Total Rows: {len(df)}")
     if not df.empty:
         print("Sample Data:")

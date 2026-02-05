@@ -1,7 +1,9 @@
 import pandas as pd
+import os
 
 def check_context():
-    df = pd.read_excel("PriceList_Dataset.xlsx")
+    base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    df = pd.read_excel(os.path.join(base_dir, "data", "PriceList_Dataset.xlsx"))
     
     # Get indices where Description is NaN
     missing_indices = df[df['Description'].isna()].index

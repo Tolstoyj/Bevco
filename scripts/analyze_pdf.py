@@ -1,6 +1,8 @@
 import pdfplumber
+import os
 
-pdf_path = "PriceList/PRICE-LIST___01-02-2026_Price-List-of-FMFLFMW-for-Warehouses-and-FL-1-Shops-With-effect-from-01-06-2025-Tender-2025-26-Quoted-Items.pdf"
+base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+pdf_path = os.path.join(base_dir, "data", "PriceList", "PRICE-LIST___01-02-2026_Price-List-of-FMFLFMW-for-Warehouses-and-FL-1-Shops-With-effect-from-01-06-2025-Tender-2025-26-Quoted-Items.pdf")
 
 with pdfplumber.open(pdf_path) as pdf:
     print(f"Total pages: {len(pdf.pages)}")

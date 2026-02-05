@@ -70,4 +70,6 @@ def verify_dataset(file_path):
         print("Could not compare prices due to type issues.")
 
 if __name__ == "__main__":
-    verify_dataset("PriceList_Dataset.xlsx")
+    import os
+    base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    verify_dataset(os.path.join(base_dir, "data", "PriceList_Dataset.xlsx"))
